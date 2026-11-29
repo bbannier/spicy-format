@@ -1,11 +1,12 @@
 use std::{
     collections::HashMap,
+    fs,
     path::{Path, PathBuf},
     process::{Command, Output, Stdio},
+    time::SystemTime,
 };
 
 use assert_cmd::cargo;
-use filetime::FileTime;
 use miette::{NamedSource, miette};
 use rayon::prelude::*;
 use serde::Deserialize;
@@ -16,8 +17,11 @@ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 
 #[test]
 fn do_not_touch_unmodified() -> Result<()> {
+    const ZERO: SystemTime = SystemTime::UNIX_EPOCH;
+
     let input = NamedTempFile::new()?;
-    filetime::set_file_mtime(input.path(), FileTime::zero())?;
+    let times = fs::FileTimes::new().set_modified(ZERO);
+    fs::set_times(input.path(), times)?;
 
     let Output { status, .. } = Command::new(cargo::cargo_bin!())
         .arg(input.path())
@@ -26,9 +30,7 @@ fn do_not_touch_unmodified() -> Result<()> {
     assert!(status.success());
 
     let metadata = std::fs::metadata(input.path())?;
-    let mtime = FileTime::from_last_modification_time(&metadata);
-
-    assert_eq!(mtime, FileTime::zero());
+    assert_eq!(metadata.modified()?, ZERO);
 
     Ok(())
 }
