@@ -10,8 +10,8 @@ rust-version = "1.88"
 
 [dependencies]
 tree-sitter-spicy = { git = "https://github.com/bbannier/tree-sitter-spicy" }
-clap = { version = "4.6.1", features = ["std", "derive", "help"], default-features = false }
-thiserror = "2.0.18"
+clap = { version = "4.6.10", features = ["std", "derive", "help"], default-features = false }
+thiserror = "2.0.21"
 miette = { version = "7.6.0", default-features = false, features = ["derive", "fancy"] }
 rayon = "1.12.0"
 # TODO: We only explicitly enable `log` since the crate is broken without it, https://github.com/topiary/topiary/issues/1354.
@@ -21,11 +21,11 @@ topiary-tree-sitter-facade = { version = "0.8.0", default-features = false }
 [dev-dependencies]
 assert_cmd = { version = "2.2.2", default-features = false }
 pretty_assertions = "1.4.1"
-serde = { version = "1.0.228", features = ["derive"] }
+serde = { version = "1.0.229", features = ["derive"] }
 tempfile = { version = "3.27.0", default-features = false }
-toml = "1.1.2"
-trycmd = "1.2.0"
-walkdir = "2.5.0"
+toml = "1.2.3"
+trycmd = "1.2.1"
+walkdir = "3.0.0"
 
 [build-dependencies]
 vergen-git2 = { version = "9.1.0", default-features = false }
