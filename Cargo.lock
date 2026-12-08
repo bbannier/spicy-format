@@ -1129,7 +1129,7 @@ dependencies = [
 
 [[package]]
 name = "spicy-format"
-version = "0.31.1"
+version = "0.32.0"
 dependencies = [
  "assert_cmd",
  "clap",
